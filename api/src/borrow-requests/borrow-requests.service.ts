@@ -1,4 +1,5 @@
 import {
+  ConflictException,
   Injectable,
   NotFoundException,
 } from '@nestjs/common'
@@ -25,7 +26,7 @@ export class BorrowRequestsService {
     }
 
     return this.prisma.$transaction(
-      bookIds.map((bookId) =>
+      [...new Set(bookIds)].map((bookId) =>
         this.prisma.borrowRequest.create({
           data: {
             userId,
@@ -64,6 +65,10 @@ export class BorrowRequestsService {
 
     if (!request) {
       throw new NotFoundException('Borrow request not found.')
+    }
+
+    if (request.status === BorrowStatus.RETURNED) {
+      throw new ConflictException('This loan has already been returned.')
     }
 
     const returnDate =

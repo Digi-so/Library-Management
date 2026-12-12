@@ -1,8 +1,8 @@
-# Library Management System API
+# Library Management System
 
 ## Project Overview
 
-A Library Management System REST API built using NestJS, TypeScript, Prisma ORM, and PostgreSQL.
+A library app with a React (Vite, React Router) client in `client/` and a REST API in `api/` built using NestJS, TypeScript, Prisma ORM, and PostgreSQL.
 
 The system supports user authentication, role-based access control, genre management, and book management.
 
@@ -16,6 +16,8 @@ The system supports user authentication, role-based access control, genre manage
 - JWT Authentication
 - bcrypt password hashing
 - class-validator
+- React 19, React Router, Vite
+- Vitest and Supertest
 
 ## Features
 
@@ -46,6 +48,15 @@ The system supports user authentication, role-based access control, genre manage
 - Filter books by genre
 - Search books
 - Paginate book results
+
+### Borrowing and space bookings (API)
+- Patrons request books; librarians update the status
+- Late returns are fined 5 per day
+- Space bookings reject overlapping times
+
+### Web client
+- Book catalog with search and genre filter, book details
+- Registration, login, reading list, space booking page
 
 ## Database Design
 
@@ -137,6 +148,20 @@ The API runs at:
 
 `http://localhost:3000`
 
+### 7. Start the client
+```bash
+cd ../client
+npm install
+echo "VITE_API_URL=http://localhost:3000" > .env
+npm run dev
+```
+
+## Tests
+From `api/`: `npm test` (unit) and `npm run test:e2e`. The e2e tests write data, so point `DATABASE_URL` at a disposable, migrated database.
+
+## Deployment
+`render.yaml` defines the database, API and client for a Render Blueprint. Set `VITE_API_URL` to the API's public URL, then redeploy the client.
+
 ## API Endpoints
 
 ### Authentication
@@ -150,11 +175,11 @@ The API runs at:
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/genres` | Create a genre |
+| POST | `/genres` | Create a genre (Librarian) |
 | GET | `/genres` | Retrieve all genres |
 | GET | `/genres/:id` | Retrieve a genre |
-| PATCH | `/genres/:id` | Update a genre |
-| DELETE | `/genres/:id` | Delete a genre |
+| PATCH | `/genres/:id` | Update a genre (Librarian) |
+| DELETE | `/genres/:id` | Delete a genre (Librarian) |
 
 ### Books
 
