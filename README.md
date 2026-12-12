@@ -1,3 +1,6 @@
+**Live app:** https://library-client-y6il.onrender.com · **API:** https://library-api-7nop.onrender.com
+
+![Catalog](docs/screenshot.png)
 # Library Management System
 
 ## Project Overview
