@@ -1,6 +1,5 @@
-**Live app:** https://library-client-y6il.onrender.com · **API:** https://library-api-7nop.onrender.com
-
-![Catalog](docs/screenshot.png)
+printf '**Live app:** https://library-client-y6il.onrender.com · **API:** https://library-api-7nop.onrender.com\n\n![Catalog](docs/screenshot.png)\n\n' | cat - README.md > README.tmp && mv README.tmp README.md
+git status
 # Library Management System
 
 ## Project Overview
